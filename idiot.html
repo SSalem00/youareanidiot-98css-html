@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>idiot test</title>
+  <link rel="stylesheet" href="https://unpkg.com/98.css">
+  <style>
+    body {
+      margin: 0;
+      background: #008080;
+      font-family: 'Pixelated MS Sans Serif', Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #windows-taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 28px;
+      background: silver;
+      border-top: 2px solid #fff;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      padding: 0 4px;
+      gap: 4px;
+    }
+
+    #desktop-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - 28px);
+      gap: 12px;
+    }
+
+    #desktop-center .window {
+      width: 320px;
+    }
+
+    #status {
+      font-size: 11px;
+      color: #555;
+      margin-top: 4px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- taskbar stub (needed for getDesktopBounds()) -->
+  <div id="windows-taskbar"></div>
+
+  <!-- centered launcher window -->
+  <div id="desktop-center">
+    <div class="window">
+      <div class="title-bar">
+        <div class="title-bar-text">youareanidiot.exe</div>
+        <div class="title-bar-controls">
+          <button aria-label="Minimize"></button>
+          <button aria-label="Maximize"></button>
+          <button aria-label="Close"></button>
+        </div>
+      </div>
+      <div class="window-body" style="padding: 12px; text-align: center;">
+        <p style="margin: 0 0 10px; font-size: 12px;">click the button. you know you want to.</p>
+        <div style="display: flex; gap: 6px; justify-content: center;">
+          <button id="btn-start" onclick="window.runIdiotVirus()">Run</button>
+          <button id="btn-stop"  onclick="window.stopIdiotVirus()">Stop</button>
+        </div>
+        <div id="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="idiot.js"></script>
+
+</body>
+</html>
